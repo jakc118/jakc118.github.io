@@ -1,0 +1,59 @@
+(function () {
+  'use strict';
+  var key = 'lisa-display-settings-v1';
+  var defaults = { name: 'Lisa', colour: 'purple', size: 'normal' };
+  var colours = {
+    purple: ['#8565ff', '#6a49d3', '#eeebff'],
+    blue: ['#2770c8', '#1559a5', '#e8f2ff'],
+    green: ['#19845a', '#116d49', '#e6f6ec']
+  };
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) {}
+  var state = {
+    name: typeof saved.name === 'string' && saved.name.trim() ? saved.name.trim().slice(0, 24) : defaults.name,
+    colour: Object.prototype.hasOwnProperty.call(colours, saved.colour) ? saved.colour : defaults.colour,
+    size: ['normal', 'large', 'larger'].indexOf(saved.size) >= 0 ? saved.size : defaults.size
+  };
+  var header = document.querySelector('main header');
+  var brand = document.querySelector('.brand');
+  if (!header || !brand) return;
+  var logo = brand.querySelector('.logo');
+  brand.textContent = '';
+  if (logo) brand.appendChild(logo);
+  var brandName = document.createElement('span');
+  brand.appendChild(brandName);
+  var panel = document.createElement('details');
+  panel.className = 'lisa-settings';
+  panel.innerHTML = '<summary>Settings</summary><div class="settings-content">' +
+    '<p>Personalise Lisa on this device. These changes do not change the app for anyone else.</p>' +
+    '<label>Display name <input id="lisa-setting-name" maxlength="24" autocomplete="off"></label>' +
+    '<label>Colour <select id="lisa-setting-colour"><option value="purple">Purple</option><option value="blue">Blue</option><option value="green">Green</option></select></label>' +
+    '<label>Text size <select id="lisa-setting-size"><option value="normal">Normal</option><option value="large">Large</option><option value="larger">Larger</option></select></label>' +
+    '<p>Website changes appear when Lisa reloads. For a new Android app version, check downloads. Updates may require reinstalling the test app.</p>' +
+    '<div class="settings-actions"><a class="settings-link" href="https://github.com/jakc118/jakc118.github.io/releases">Check app downloads</a><button id="lisa-setting-reset" type="button">Reset settings</button></div>' +
+    '<p>The phone’s app icon cannot be changed here.</p><p id="lisa-settings-status" role="status" aria-live="polite"></p></div>';
+  header.insertAdjacentElement('afterend', panel);
+  var name = panel.querySelector('#lisa-setting-name');
+  var colour = panel.querySelector('#lisa-setting-colour');
+  var size = panel.querySelector('#lisa-setting-size');
+  var status = panel.querySelector('#lisa-settings-status');
+  function render() {
+    brandName.textContent = state.name;
+    name.value = state.name; colour.value = state.colour; size.value = state.size;
+    var palette = colours[state.colour];
+    document.documentElement.style.setProperty('--accent', palette[0]);
+    document.documentElement.style.setProperty('--accent-text', palette[1]);
+    document.documentElement.style.setProperty('--soft', palette[2]);
+    document.body.style.fontSize = ({normal:'16px', large:'18px', larger:'20px'})[state.size];
+  }
+  function persist() {
+    try { localStorage.setItem(key, JSON.stringify(state)); status.textContent = 'Saved on this device.'; }
+    catch (e) { status.textContent = 'Could not save settings on this device.'; }
+  }
+  name.addEventListener('input', function () { state.name = name.value.slice(0, 24); brandName.textContent = state.name.trim() || defaults.name; persist(); });
+  name.addEventListener('blur', function () { state.name = state.name.trim() || defaults.name; render(); persist(); });
+  colour.addEventListener('change', function () { state.colour = colour.value; render(); persist(); });
+  size.addEventListener('change', function () { state.size = size.value; render(); persist(); });
+  panel.querySelector('#lisa-setting-reset').addEventListener('click', function () { state = Object.assign({}, defaults); render(); persist(); });
+  render();
+})();
