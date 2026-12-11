@@ -26,7 +26,7 @@ jobs:
       - name: Build and verify test APK
         working-directory: android
         run: |
-          gradle --no-daemon assembleDebug
+          gradle --no-daemon assembleDebug > /tmp/lisa-build.log 2>&1 || { echo "::error::$(tail -n 35 /tmp/lisa-build.log | tr '\n' ' ')"; exit 1; }
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs app/build/outputs/apk/debug/app-debug.apk
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging app/build/outputs/apk/debug/app-debug.apk
           cp app/build/outputs/apk/debug/app-debug.apk Lisa-Android-test.apk
