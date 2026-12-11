@@ -23,13 +23,18 @@ jobs:
           gradle-version: '8.13'
       - name: Install Android SDK
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
-      - name: Build and verify test APK
+      - name: Build APK
         working-directory: android
         run: |
-          gradle --no-daemon assembleDebug > /tmp/lisa-build.log 2>&1 || { echo "::error::$(tail -n 35 /tmp/lisa-build.log | tr '\n' ' ')"; exit 1; }
+          gradle --no-daemon assembleDebug > /tmp/lisa-build.log 2>&1 || { echo "::error::$(tail -c 4500 /tmp/lisa-build.log | base64 -w 0)"; exit 1; }
+      - name: Verify APK
+        working-directory: android
+        run: |
+          find "$ANDROID_HOME/build-tools" -name apksigner -print
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs app/build/outputs/apk/debug/app-debug.apk
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging app/build/outputs/apk/debug/app-debug.apk
-          cp app/build/outputs/apk/debug/app-debug.apk Lisa-Android-test.apk
+      - name: Prepare APK
+        working-directory: android
+        run: cp app/build/outputs/apk/debug/app-debug.apk Lisa-Android-test.apk
       - name: Publish test build
         env:
           GH_TOKEN: ${{ github.token }}
