@@ -7,3 +7,22 @@
 .lisa-settings .settings-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .lisa-settings button, .lisa-settings .settings-link { border: 1px solid var(--accent-text); background: white; color: var(--accent-text); border-radius: 9px; padding: 9px 12px; font: inherit; font-weight: 650; text-decoration: none; cursor: pointer; }
 .lisa-settings :focus-visible { outline: 3px solid #c09700; outline-offset: 2px; }
+.lisa-settings .settings-check { display: flex; align-items: center; gap: 10px; }
+.lisa-settings input[type=checkbox] { width: 20px; height: 20px; min-height: 0; accent-color: #6a49d3; }
+[data-lisa-ai-box][hidden] { display: none !important; }
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+html[data-theme=dark] { color-scheme: dark; --page:#14131b; --ink:#f5f3fa; --muted:#d2cfda; --faint:#c2becd; --line:#575363; --shadow:none; }
+html[data-theme=dark] .panel, html[data-theme=dark] .badge, html[data-theme=dark] .lisa-settings { background:#25232e; border-color:#575363; color:#f5f3fa; }
+html[data-theme=dark] input[type=text], html[data-theme=dark] .lisa-settings input:not([type=checkbox]), html[data-theme=dark] .lisa-settings select { background:#17161e; color:#f7f5fb; border-color:#aaa4b7; }
+html[data-theme=dark] .lisa-settings p, html[data-theme=dark] .toolstatus { color:#d2cfda; }
+html[data-theme=dark] .lisa-settings button, html[data-theme=dark] .lisa-settings .settings-link { background:#25232e; color:var(--accent-text); border-color:var(--accent-text); }
+html[data-theme=dark] button:not(.linktools button):not(.lisa-settings button), html[data-theme=dark] .go { background:#574398; color:white; }
+html[data-theme=dark] .linktools button { background:#3c3453; color:#f3efff; border-color:#8f84aa; }
+html[data-theme=dark] .result { background:#393225; border-color:#a08956; color:#fff8e9; }
+html[data-theme=dark] .result.danger { background:#422a33; border-color:#bc8696; color:#fff1f4; }
+html[data-theme=dark] .error { color:#ffb0c0; }
+html[data-theme=dark] .note { background:#302947; color:#ede7ff; }
+html[data-theme=dark] .note strong { color:white; }
+html[data-theme=dark] .icon { background:#423758; color:#fff; }
+html[data-theme=dark] :focus-visible { outline-color:#ffdb73; }
