@@ -1,0 +1,18 @@
+/* Static scam education: keyboard-accessible native disclosures, no scripts or external content. */
+.scam-tips{border-color:#d8d1f4}
+.scam-tips h2{font-size:clamp(22px,3vw,28px);margin:0 0 8px}
+.scam-tips-lead{margin:0 0 16px;color:var(--muted)}
+.scam-tip-list{display:grid;gap:9px}
+.scam-tip-list details{border:1px solid var(--line);border-radius:13px;background:#fff;overflow:hidden}
+.scam-tip-list summary{cursor:pointer;list-style:none;position:relative;min-height:52px;padding:14px 46px 14px 15px;font-weight:700;line-height:1.45}
+.scam-tip-list summary::-webkit-details-marker{display:none}
+.scam-tip-list summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:500;color:var(--accent-text)}
+.scam-tip-list details[open] summary::after{content:"−"}
+.scam-tip-list summary:hover{background:#f7f5ff}
+.scam-tip-list summary:focus-visible{outline:3px solid #311b92;outline-offset:-3px;border-radius:12px}
+.scam-tip-content{padding:0 16px 12px;color:var(--muted)}
+.scam-tip-content p{margin:9px 0;font-size:14px}
+.scam-tip-content p:last-child{margin-bottom:0}
+.scam-example{padding:11px 12px;background:#f4f2ff;border-radius:10px;color:#342a5d;overflow-wrap:anywhere}
+.scam-tips-footer{margin:15px 0 0}
+@media(max-width:640px){.scam-tip-list summary{padding-left:13px;padding-right:42px}.scam-tip-content{padding-left:14px;padding-right:14px}}
