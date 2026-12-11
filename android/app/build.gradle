@@ -1,0 +1,12 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'life.lisa.app'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'life.lisa.app'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '0.1-test'
+    }
+}
