@@ -1,0 +1,37 @@
+name: Build Lisa Android test app
+on:
+  push:
+    paths:
+      - 'android/**'
+      - '.github/workflows/build-lisa-android.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Install Android SDK
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Build and verify test APK
+        working-directory: android
+        run: |
+          gradle --no-daemon assembleDebug
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging app/build/outputs/apk/debug/app-debug.apk
+          cp app/build/outputs/apk/debug/app-debug.apk Lisa-Android-test.apk
+      - name: Publish test build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "lisa-android-test-${GITHUB_RUN_NUMBER}" android/Lisa-Android-test.apk --repo "$GITHUB_REPOSITORY" --title "Lisa Android test ${GITHUB_RUN_NUMBER}" --notes 'Test build. Requires internet. Checks are not guarantees of safety. This debug-signed build is for testing; future builds may require reinstalling.' --prerelease
