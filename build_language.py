@@ -1,7 +1,11 @@
 import json
 from pathlib import Path
 
-translations = json.loads(Path(__file__).with_name('translations-sw.json').read_text(encoding='utf-8'))
+translations = {}
+for source in sorted(Path(__file__).parent.glob('translations-sw-*.json')):
+    translations.update(json.loads(source.read_text(encoding='utf-8')))
+if not translations:
+    raise RuntimeError('Kiswahili translation sources are missing')
 translations.update({
  'Pause before you':'Tulia kabla ya', 'sign in.':'kuingia.',
  'A domain that is not blocked is':'Kikoa kisichozuiwa bado',
@@ -33,7 +37,7 @@ for key in base_keys:
         translations[key+' · Warning signs were present'] = translations[key]+' · '+translations['Warning signs were present']
 js = r'''(function () {
   'use strict';
-  var translations = __TRANSLATIONS__;
+  var translations = window.lisaTranslations || {};
   var preferenceKey = 'lisa-display-settings-v1';
   var textRegistry = new Map();
   var attributeRegistry = new Map();
@@ -161,6 +165,10 @@ js = r'''(function () {
   new MutationObserver(onMutations).observe(document.documentElement, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:localizableAttributes});
 })();
 '''
-js = js.replace('__TRANSLATIONS__', json.dumps(translations, ensure_ascii=False, separators=(',',':')))
-Path('language.js').write_text(js)
-print('generated', len(translations), 'translations,', len(js.encode('utf-8')), 'bytes')
+items = list(translations.items())
+for i in range(0, len(items), 30):
+    part = dict(items[i:i+30])
+    content = 'window.lisaTranslations = Object.assign(window.lisaTranslations || {}, ' + json.dumps(part, ensure_ascii=False, separators=(',', ':')) + ');\n'
+    Path(f'language-sw-{i//30+1}.js').write_text(content, encoding='utf-8')
+Path('language.js').write_text(js, encoding='utf-8')
+print('generated', len(translations), 'translations in', (len(items)+29)//30, 'parts')
