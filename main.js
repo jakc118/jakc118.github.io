@@ -13,10 +13,20 @@
   let requestVersion = 0;
   let activeController = null;
 
+  function setText(element, text, values) {
+    if (window.lisaI18n) window.lisaI18n.setText(element, text, values);
+    else {
+      let rendered = String(text);
+      Object.keys(values || {}).forEach(function (key) { rendered = rendered.replace(new RegExp('\\{' + key + '\\}', 'g'), String(values[key])); });
+      element.textContent = rendered;
+    }
+  }
+
   function add(parent, tag, text, cls) {
     const element = document.createElement(tag);
     if (cls) element.className = cls;
-    element.textContent = text;
+    if (text === '' || text === undefined || text === null) element.textContent = '';
+    else setText(element, String(text));
     parent.appendChild(element);
     return element;
   }
@@ -43,10 +53,10 @@
       const description = document.createElement('dd');
       if (emphasize) {
         const strong = document.createElement('strong');
-        strong.textContent = value;
+        setText(strong, value);
         description.appendChild(strong);
       } else {
-        description.textContent = value;
+        setText(description, value);
       }
       item.appendChild(description);
       details.appendChild(item);
@@ -79,7 +89,7 @@
 
     let raw = input.value.trim();
     if (!raw || /\s/.test(raw) || raw.length > 4096) {
-      err.textContent = 'Enter one valid website address without spaces.';
+      setText(err, 'Enter one valid website address without spaces.');
       err.classList.remove('hidden');
       return;
     }
@@ -93,7 +103,7 @@
       url = new URL(raw);
       if (!['http:', 'https:'].includes(url.protocol) || !url.hostname || (!url.hostname.includes('.') && url.hostname !== 'localhost')) throw Error();
     } catch (e) {
-      err.textContent = 'That does not look like a valid website address. Try the full link starting with https://';
+      setText(err, 'That does not look like a valid website address. Try the full link starting with https://');
       err.classList.remove('hidden');
       return;
     }
@@ -177,16 +187,16 @@
     }
     add(body, 'p', 'Find the organisation’s official address independently before signing in, paying or sharing personal details. Never share passwords or OTPs.');
     addBreakdown(body, url);
-    add(body, 'p', 'This is a domain-level check only. Lisa cannot inspect the page, full link or redirects. A hostname is not proof of an organisation’s identity.','fine');
+    add(body, 'p', 'This is a domain-level check only. Lisa cannot inspect the page, full link or redirects. A hostname is not proof of an organisation’s identity.', 'fine');
     if (!bad && state === 'not-blocked') {
       const openButton = add(body, 'button', 'Open link anyway', 'go');
       openButton.type = 'button';
       openButton.addEventListener('click', function () {
         window.open(url.href, '_blank', 'noopener,noreferrer');
       });
-      add(body, 'p', 'Continue only if you independently trust this address.','fine');
+      add(body, 'p', 'Continue only if you independently trust this address.', 'fine');
     } else {
-      add(body, 'p', 'Lisa will not offer a direct link when warning signs appear or the live check is unavailable.','fine');
+      add(body, 'p', 'Lisa will not offer a direct link when warning signs appear or the live check is unavailable.', 'fine');
     }
     try {
       if (window.lisaHistory && typeof window.lisaHistory.record === 'function') {
@@ -202,7 +212,7 @@
     err.classList.add('hidden');
     title.replaceChildren();
     body.replaceChildren();
-    toolStatus.textContent = '';
+    setText(toolStatus, '');
   }
 
   input.addEventListener('input', clearOld);
@@ -211,14 +221,14 @@
       if (!navigator.clipboard || !navigator.clipboard.readText) throw Error();
       const copied = await navigator.clipboard.readText();
       if (!copied.trim()) {
-        toolStatus.textContent = 'Nothing to paste yet. Copy a link first.';
+        setText(toolStatus, 'Nothing to paste yet. Copy a link first.');
         return;
       }
       input.value = copied.trim();
       clearOld();
-      toolStatus.textContent = 'Link pasted. Tap Check link to continue.';
+      setText(toolStatus, 'Link pasted. Tap Check link to continue.');
     } catch (e) {
-      toolStatus.textContent = 'Touch and hold the address box, then tap Paste.';
+      setText(toolStatus, 'Touch and hold the address box, then tap Paste.');
       input.focus();
     }
   });
