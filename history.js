@@ -11,7 +11,10 @@
   function el(tag, text, className) {
     var node = document.createElement(tag);
     if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
+    if (text !== undefined) {
+      if (text && window.lisaI18n) window.lisaI18n.setText(node, text);
+      else node.textContent = text;
+    }
     return node;
   }
   var heading = el('h2', 'Private check history');
@@ -78,7 +81,7 @@
       var details = el('div', undefined, 'history-details');
       details.appendChild(el('strong', entry.host, 'history-host'));
       var date;
-      try { date = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(entry.time)); }
+      try { date = new Intl.DateTimeFormat(window.lisaI18n && window.lisaI18n.getLanguage() === 'sw' ? 'sw-KE' : 'en-KE', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(entry.time)); }
       catch (e) { date = entry.time; }
       details.appendChild(el('span', date, 'history-time'));
       details.appendChild(el('span', outcomeText(entry), 'history-outcome'));
@@ -86,7 +89,8 @@
       var remove = el('button', 'Delete');
       remove.type = 'button';
       remove.className = 'history-delete';
-      remove.setAttribute('aria-label', 'Delete history entry for ' + entry.host);
+      if (window.lisaI18n) window.lisaI18n.setAttributeText(remove, 'aria-label', 'Delete history entry for {host}', {host:entry.host});
+      else remove.setAttribute('aria-label', 'Delete history entry for ' + entry.host);
       remove.addEventListener('click', function () {
         state.entries.splice(index, 1);
         if (!persist()) { state.entries.splice(index, 0, entry); status.textContent = 'Could not update local history storage.'; }
@@ -125,6 +129,7 @@
     render();
   });
 
+  document.addEventListener('lisa:languagechange', render);
   read();
   render();
   var checker = document.querySelector('section.checker');
