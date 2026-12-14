@@ -6,3 +6,24 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 .watch-filters{padding:14px 0 0;flex-wrap:wrap}.price-note,.provider-count{font-size:11px;color:var(--muted);margin:7px 0 0}.provider-count{font-size:10px}.watch-view .provider-grid{margin-top:8px}.provider-card[hidden]{display:none!important}
+
+/* Favourite-team picker */
+.team-picker{min-width:0;color:var(--text)}
+.team-picker>summary{list-style:none;white-space:nowrap;border:1px solid #48252c;color:#c7b9b9;background:#190c10;border-radius:999px;padding:6px 12px;font-size:10px;font-weight:700;cursor:pointer}
+.team-picker>summary::-webkit-details-marker{display:none}
+.team-picker>summary::after{content:'⌄';padding-left:7px;color:var(--sage)}
+.team-picker[open]{flex-basis:100%}
+.team-picker[open]>summary{display:inline-block;border-color:#a24957;color:var(--text)}
+.team-picker-panel{margin-top:8px;padding:12px;border:1px solid var(--line-soft);border-radius:12px;background:var(--surface-2)}
+.team-picker-help,.team-save-note{font-size:10px;color:var(--muted);margin:0 0 8px}
+.team-search-label{display:block;color:var(--sage);font-size:10px;font-weight:700;margin:0 0 4px}
+.team-search-input{width:100%;max-width:360px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#10090b;color:var(--text);font:inherit;font-size:12px}
+.team-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:3px;max-height:230px;overflow:auto;margin:9px 0;padding:3px}
+.team-option{display:flex;align-items:center;gap:8px;min-width:0;padding:6px 8px;border-radius:7px;color:var(--text);font-size:11px;cursor:pointer}
+.team-option:hover{background:var(--surface-3)}
+.team-option input{accent-color:var(--red);flex:none}
+.team-options-empty{grid-column:1/-1;color:var(--muted);font-size:11px;margin:4px}
+.team-save-note{margin:6px 0}
+.clear-favorites{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#190c10;color:var(--sage);font-size:10px;font-weight:700;cursor:pointer}
+.clear-favorites:disabled{opacity:.55;cursor:not-allowed}
+.filter-chip:disabled{opacity:.5;cursor:not-allowed}
