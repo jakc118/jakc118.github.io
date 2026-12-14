@@ -37,31 +37,16 @@ main{padding-top:22px}.top .wrap{min-height:64px}.brand{font-size:22px}
 @media(max-width:750px){main{padding-top:18px}.layout{grid-template-columns:minmax(0,1fr);gap:0}.hero{gap:0}.panel{padding:17px}.player{padding:0}.playerbody{padding:17px}.hero h1{font-size:calc(30px * var(--text-scale));line-height:1.08}.match{gap:9px;padding:13px 10px}.match .date{width:26%;min-width:0;padding-right:7px}.text-settings{justify-content:flex-start}}
 
 
-/* Selectable colour accents, keeping the AMOLED background */
-:root{--theme-colour:#9af0b5;--theme-deep:#073b21;--theme-border:#34835b}
-:root[data-theme="red"]{--theme-colour:#ff8a8a;--theme-deep:#401014;--theme-border:#a83a40}
-:root[data-theme="green"]{--theme-colour:#9af0b5;--theme-deep:#073b21;--theme-border:#34835b}
-:root[data-theme="blue"]{--theme-colour:#a4ccff;--theme-deep:#102b50;--theme-border:#376da9}
-:root[data-theme="mono"]{--theme-colour:#f5f5f5;--theme-deep:#000;--theme-border:#777}
-.theme-settings{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 19px}
-.theme-settings span{font-size:calc(13px * var(--text-scale));color:var(--muted);margin-right:4px}
-.theme-settings button{min-height:42px;padding:7px 10px;font-size:calc(12px * var(--text-scale));gap:6px}
-.theme-settings button::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--swatch);border:1px solid #888}
-.theme-settings button[data-theme-choice="red"]{--swatch:#e44545}.theme-settings button[data-theme-choice="green"]{--swatch:#48b675}.theme-settings button[data-theme-choice="blue"]{--swatch:#64a8ff}.theme-settings button[data-theme-choice="mono"]{--swatch:#ddd}
-.theme-settings button[aria-pressed="true"]{border-color:var(--theme-colour);box-shadow:inset 0 0 0 1px var(--theme-colour)}
+/* Fixed red and sage palette */
+:root{--ink:#c4d9c5;--muted:#afc5b1;--white:#c4d9c5;--theme-colour:#ff9ba1;--theme-deep:#5b0e18;--theme-border:#b33d4b;--line:#71303a}
+html,body{background:#000;color:var(--ink)}
+.top{background:#360910;border-color:#8c2634;color:var(--ink)}
+.panel{background:#21070c;border-color:#8c2634;color:var(--ink)}
+.brand,.brand b,.hero h1,h2,h3,.teams,.score,.provider strong,.leaguebar button,.leaguebar button.active,button,.button,input,select,.notice{color:var(--ink)}
+.small,.foot,.topnote,.match .date,.provider p,.hero p{color:var(--muted)}
 .eyebrow,.state,a{color:var(--theme-colour)}
-.brand b,.leaguebar button.active{background:var(--theme-deep);border-color:var(--theme-border);color:#fff;box-shadow:inset 0 0 0 1px var(--theme-border)}
-.text-settings button[aria-pressed="true"]{border-color:var(--theme-colour);box-shadow:inset 0 0 0 1px var(--theme-colour)}
-button:focus-visible,a:focus-visible{outline-color:var(--theme-colour)}
-
-
-/* Forest green and soft sage text */
-:root{--ink:#b9cfbb;--muted:#a2b7a5;--white:#b9cfbb}
-:root,:root[data-theme="green"]{--theme-colour:#8dd6a7;--theme-deep:#032419;--theme-border:#205e3d}
-html,body,.top,.panel,.brand,.brand b,.hero h1,h2,h3,.teams,.score,.provider strong,.leaguebar button,.leaguebar button.active,.text-settings button,.theme-settings button,button,.button,input,select,.notice,.chips span,.pill{color:var(--ink)}
-.small,.hint,.foot,.topnote,.match .date,.provider p,.hero p,.placeholder span,.text-settings span,.theme-settings span{color:var(--muted)}
-.eyebrow,.state,a{color:var(--theme-colour)}
-button:hover,.button:hover,.ghost:hover{color:#d0e3d1;border-color:#8bb995}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline-color:#8dd6a7}
-.text-settings button[aria-pressed="true"]{border-color:var(--theme-colour);box-shadow:inset 0 0 0 1px var(--theme-colour)}
-
+.brand b,.leaguebar button.active{background:var(--theme-deep);border-color:var(--theme-border);color:#e1eee0;box-shadow:inset 0 0 0 1px var(--theme-border)}
+.leaguebar button{background:#180408;color:var(--ink);border-color:#71303a}
+.match,.match:first-child,.provider{border-color:#71303a}.match .date{border-color:#71303a}
+button:hover,.button:hover,.ghost:hover{background:#5b0e18;color:#e1eee0;border-color:#ef8994}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline-color:#ff9ba1}
