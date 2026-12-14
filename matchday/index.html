@@ -8,8 +8,10 @@
   <meta name="description" content="Matchday football fixtures, scores and official ways to watch.">
   <title>Matchday — Football, in focus</title>
   <link rel="stylesheet" href="style-watch-filter.css?v=1">
+  <link rel="stylesheet" href="standings.css?v=1">
   <style>.kickoff-countdown{color:var(--sage);font-size:10px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}</style>
   <script src="app-countdown.js?v=1" defer></script>
+  <script src="standings.js?v=1" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -57,6 +59,11 @@
           <button data-league="bl2" type="button" aria-pressed="false">2. Bundesliga</button>
         </nav>
 
+        <div class="centre-view-switch" role="group" aria-label="Choose match centre view">
+          <button type="button" class="filter-chip active" data-centre-view="fixtures" aria-pressed="true">Fixtures</button>
+          <button type="button" class="filter-chip" data-centre-view="table" aria-pressed="false">Table</button>
+        </div>
+        <div id="fixture-view">
         <div class="filter-row" role="group" aria-label="Filter matches">
           <button type="button" class="filter-chip active" data-filter="upcoming" aria-pressed="true">Upcoming</button>
           <button type="button" class="filter-chip" data-filter="live" aria-pressed="false">Live</button>
@@ -68,6 +75,13 @@
           <div class="loading"><span class="spinner" aria-hidden="true"></span>Loading fixture feed…</div>
         </div>
         <p class="data-note" id="updated">Fixtures are loading. Scores and coverage may be incomplete.</p>
+        </div>
+        <section id="standings-view" aria-label="League table" hidden>
+          <div class="standings-toolbar"><h3>League table</h3><button class="refresh-button" id="standings-refresh" type="button">Refresh table</button></div>
+          <p class="standings-key">P played · W wins · D draws · L losses · GD goal difference · Pts points. Swipe to see all columns.</p>
+          <div id="standings-output" aria-live="polite"></div>
+          <p class="data-note" id="standings-info"></p>
+        </section>
       </section>
 
       <section id="watch-panel" class="view watch-view" aria-labelledby="watch-title" hidden>
