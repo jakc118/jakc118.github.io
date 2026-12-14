@@ -7,10 +7,10 @@
   <meta name="theme-color" content="#080708">
   <meta name="description" content="Matchday football fixtures, scores and official ways to watch.">
   <title>Matchday — Football, in focus</title>
-  <link rel="stylesheet" href="style-watch-filter.css?v=1">
+  <link rel="stylesheet" href="style-watch-filter.css?v=2">
   <link rel="stylesheet" href="standings.css?v=1">
   <style>.kickoff-countdown{color:var(--sage);font-size:10px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}</style>
-  <script src="app-countdown.js?v=1" defer></script>
+  <script src="app-countdown.js?v=2" defer></script>
   <script src="standings.js?v=1" defer></script>
 </head>
 <body>
@@ -68,6 +68,20 @@
           <button type="button" class="filter-chip active" data-filter="upcoming" aria-pressed="true">Upcoming</button>
           <button type="button" class="filter-chip" data-filter="live" aria-pressed="false">Live</button>
           <button type="button" class="filter-chip" data-filter="recent" aria-pressed="false">Recent</button>
+          <button type="button" class="filter-chip" id="favorite-filter" aria-label="Show matches with your favourite teams" aria-pressed="false" disabled>My teams</button>
+          <details id="favorite-team-picker" class="team-picker">
+            <summary>Pick favourite teams <span id="favorite-count">0 selected</span></summary>
+            <div class="team-picker-panel">
+              <p class="team-picker-help">Choose teams to filter fixtures. Your picks stay in this browser.</p>
+              <label class="team-search-label" for="favorite-search">Find a team</label>
+              <input id="favorite-search" class="team-search-input" type="search" autocomplete="off" placeholder="Search teams">
+              <div id="favorite-options" class="team-options" role="group" aria-label="Favourite teams">
+                <p class="team-options-empty">Teams load with the fixture feed.</p>
+              </div>
+              <p id="favorite-save-note" class="team-save-note" aria-live="polite">Picks are saved in this browser.</p>
+              <button type="button" id="clear-favorites" class="clear-favorites" disabled>Clear picks</button>
+            </div>
+          </details>
           <span id="match-count" class="match-count" aria-live="polite"></span>
         </div>
 
