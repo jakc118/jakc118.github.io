@@ -102,3 +102,8 @@
   document.querySelectorAll('[data-league]').forEach((button) => button.addEventListener('click', () => { if (selectedView === 'table') load(); }));
   refresh.addEventListener('click', () => load(true));
 })();
+
+// Load the official replay catalogue without changing fixtures or provider filters.
+const replayScript = document.createElement('script');
+replayScript.src = 'replays.js?v=2';
+document.head.appendChild(replayScript);
