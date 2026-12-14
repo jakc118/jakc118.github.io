@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#080708">
   <meta name="description" content="Matchday football fixtures, scores and official ways to watch.">
   <title>Matchday — Football, in focus</title>
-  <link rel="stylesheet" href="style-cricfy.css?v=1">
-  <script src="app-cricfy.js?v=1" defer></script>
+  <link rel="stylesheet" href="style-watch-filter.css?v=1">
+  <script src="app-watch-filter.js?v=1" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -77,43 +77,51 @@
           </div>
         </div>
         <p class="subline">Provider links only — no embedded streams. Check the fixture, Kenyan rights, schedule and price on the provider’s own page.</p>
+        <div class="watch-filters filter-row" role="group" aria-label="Filter providers by price">
+          <button type="button" class="filter-chip active" data-price-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-chip" data-price-filter="free" aria-pressed="false">Free options</button>
+          <button type="button" class="filter-chip" data-price-filter="paid" aria-pressed="false">Paid</button>
+          <button type="button" class="filter-chip" data-price-filter="unknown" aria-pressed="false">Check price</button>
+        </div>
+        <p class="price-note">Free options may be limited, and data charges may apply. A free app may not show live matches.</p>
+        <p class="provider-count" id="provider-count" aria-live="polite">8 providers</p>
         <div class="provider-grid">
-          <article class="provider-card">
+          <article class="provider-card" data-price="paid">
             <div class="provider-icon" aria-hidden="true">S</div>
             <div class="provider-info"><h3>SuperSport</h3><p>Football coverage · subscription</p><span class="tag tag-uncertain">Match rights vary</span></div>
             <a class="provider-open" href="https://supersport.com/football" target="_blank" rel="noopener noreferrer" aria-label="Open SuperSport football">↗</a>
           </article>
-          <article class="provider-card">
+          <article class="provider-card" data-price="paid">
             <div class="provider-icon" aria-hidden="true">S+</div>
             <div class="provider-info"><h3>Showmax</h3><p>Sports packages · paid plans</p><span class="tag tag-uncertain">Package availability varies</span></div>
             <a class="provider-open" href="https://www.showmax.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Showmax">↗</a>
           </article>
-          <article class="provider-card">
+          <article class="provider-card" data-price="free">
             <div class="provider-icon" aria-hidden="true">F+</div>
             <div class="provider-info"><h3>FIFA+</h3><p>Selected football and replays</p><span class="tag tag-free">Free content · selection varies</span></div>
             <a class="provider-open" href="https://www.plus.fifa.com/" target="_blank" rel="noopener noreferrer" aria-label="Open FIFA Plus">↗</a>
           </article>
-          <article class="provider-card">
+          <article class="provider-card" data-price="free">
             <div class="provider-icon" aria-hidden="true">K</div>
             <div class="provider-info"><h3>KBC Live</h3><p>Kenyan broadcaster · Channel 1</p><span class="tag tag-free">Free-to-air broadcaster</span></div>
             <a class="provider-open" href="https://www.kbc.co.ke/live/" target="_blank" rel="noopener noreferrer" aria-label="Open KBC Live">↗</a>
           </article>
-          <article class="provider-card">
+          <article class="provider-card" data-price="free">
             <div class="provider-icon" aria-hidden="true">47</div>
             <div class="provider-info"><h3>TV47 Live</h3><p>Kenyan broadcaster · live TV</p><span class="tag tag-free">Free-to-air broadcaster</span></div>
             <a class="provider-open" href="https://www.tv47.digital/live-tv/" target="_blank" rel="noopener noreferrer" aria-label="Open TV47 Live TV">↗</a>
           </article>
-          <article class="provider-card">
+          <article class="provider-card" data-price="free">
             <div class="provider-icon" aria-hidden="true">U</div>
             <div class="provider-info"><h3>UEFA.tv</h3><p>Official UEFA video service</p><span class="tag tag-free">Free account · selected matches</span></div>
             <a class="provider-open" href="https://www.uefa.tv/" target="_blank" rel="noopener noreferrer" aria-label="Open UEFA TV">↗</a>
           </article>
-          <article class="provider-card">
+          <article class="provider-card" data-price="unknown">
             <div class="provider-icon" aria-hidden="true">D</div>
             <div class="provider-info"><h3>DAZN Kenya</h3><p>Check local catalogue and plans</p><span class="tag tag-uncertain">Kenya price / coverage unclear</span></div>
             <a class="provider-open" href="https://www.dazn.com/en-KE/home" target="_blank" rel="noopener noreferrer" aria-label="Open DAZN Kenya">↗</a>
           </article>
-          <article class="provider-card">
+          <article class="provider-card" data-price="free">
             <div class="provider-icon" aria-hidden="true">▶</div>
             <div class="provider-info"><h3>SportyTV app</h3><p>Scores, news and selected video</p><span class="tag tag-free">Free app · live match stream not assured</span></div>
             <a class="provider-open" href="https://play.google.com/store/apps/details?id=com.sporty.android" target="_blank" rel="noopener noreferrer" aria-label="Open SportyTV on Google Play">↗</a>
